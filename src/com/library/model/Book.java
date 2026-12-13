@@ -6,8 +6,15 @@ public class Book extends LibraryItem {
 
     public Book(String title, String author, String genre, int year) {
         super(title, year);
-        this.author = author;
+        setAuthor(author);
         this.genre = genre;
+    }
+
+    public void setAuthor(String author) {
+        if (author == null || author.trim().isEmpty()) {
+            throw new IllegalArgumentException("Author cannot be empty.");
+        }
+        this.author = author;
     }
 
     @Override

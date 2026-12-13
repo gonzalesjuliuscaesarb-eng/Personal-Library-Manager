@@ -5,6 +5,11 @@ public class Magazine extends LibraryItem {
 
     public Magazine(String title, int issueNumber, int year) {
         super(title, year);
+        setIssueNumber(issueNumber);
+    }
+
+    public void setIssueNumber(int issueNumber) {
+        if (issueNumber <= 0) throw new IllegalArgumentException("Issue number must be positive.");
         this.issueNumber = issueNumber;
     }
 

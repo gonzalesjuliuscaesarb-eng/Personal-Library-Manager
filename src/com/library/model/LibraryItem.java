@@ -11,8 +11,8 @@ public abstract class LibraryItem implements Borrowable {
 
     public LibraryItem(String title, int year) {
         this.id = nextId++;
-        this.title = title;
-        this.year = year;
+        setTitle(title);
+        setYear(year);
     }
 
     public int getId() { return id; }
@@ -25,9 +25,27 @@ public abstract class LibraryItem implements Borrowable {
     @Override
     public String getBorrower() { return borrower; }
 
+    public void setTitle(String title) {
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Title cannot be empty.");
+        }
+        this.title = title;
+    }
+
+    public void setYear(int year) {
+        int currentYear = java.time.Year.now().getValue();
+        if (year < 1450 || year > currentYear) {
+            throw new IllegalArgumentException("Year must be between 1450 and " + currentYear + ".");
+        }
+        this.year = year;
+    }
+
     @Override
     public boolean borrow(String name) {
         if (borrowed) return false;
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Borrower name cannot be empty.");
+        }
         this.borrowed = true;
         this.borrower = name;
         return true;
