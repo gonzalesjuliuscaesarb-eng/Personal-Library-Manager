@@ -1,5 +1,7 @@
 # Personal Library Manager
-
+## Information
+Name: Julius Caesar B. Gonzales 
+Section: G8
 ## Description
 Java swing application, desktop app that lets a user add, view,
 search, edit, borrow/return, and remove books from their collection.
