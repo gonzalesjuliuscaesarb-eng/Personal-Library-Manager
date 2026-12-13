@@ -10,10 +10,13 @@ public class Magazine extends LibraryItem {
 
     @Override
     public String getType() { return "Magazine"; }
+
     @Override
     public String getAuthorOrIssue() { return String.valueOf(issueNumber); }
+
     @Override
     public String getGenre() { return "N/A"; }
+
     @Override
     public String getDetails() {
         return "Magazine: " + getTitle() + "\nIssue: " + issueNumber + "\nYear: " + getYear();

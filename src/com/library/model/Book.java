@@ -12,10 +12,13 @@ public class Book extends LibraryItem {
 
     @Override
     public String getType() { return "Book"; }
+
     @Override
     public String getAuthorOrIssue() { return author; }
+
     @Override
     public String getGenre() { return genre; }
+
     @Override
     public String getDetails() {
         return "Book: " + getTitle() + "\nAuthor: " + author + "\nGenre: " + genre + "\nYear: " + getYear();

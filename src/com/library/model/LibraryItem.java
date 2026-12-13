@@ -21,6 +21,7 @@ public abstract class LibraryItem implements Borrowable {
 
     @Override
     public boolean isBorrowed() { return borrowed; }
+
     @Override
     public String getBorrower() { return borrower; }
 
